@@ -1,0 +1,19 @@
+{
+  "name": "streamcatch",
+  "version": "1.0.0",
+  "description": "StreamCatch - Video stream browser and downloader",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HLS Catcher</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="header">
+  <div class="logo"><div class="logo-icon">&#9654;</div><div class="logo-text">HLS <span>Catcher</span></div></div>
+  <div class="tabs"><button class="tab active" data-tab="streams">Streams</button><button class="tab" data-tab="downloads">Downloads</button></div>
+</div>
+<div class="backend-bar"><div class="dot checking" id="backend-dot"></div><span id="backend-status">Checking...</span></div>
+<div id="tab-streams">
+  <div class="empty" id="empty-state"><div class="empty-icon">&#128246;</div><h3>No streams detected</h3><p>Browse any video page.<br>HLS streams appear here automatically.</p></div>
+  <div id="streams-list" style="display:none;"></div>
+  <div id="stream-actions" class="footer-actions" style="display:none;"><button class="btn-sm btn-danger" id="btn-clear">&#10005; Clear</button><button class="btn-sm" id="btn-refresh">&#8635; Refresh</button></div>
+</div>
+<div id="tab-downloads" style="display:none;">
+  <div class="empty" id="empty-downloads"><div class="empty-icon">&#128190;</div><h3>No downloads yet</h3><p>Start a download from the Streams tab.</p></div>
+  <div id="downloads-list" style="display:none;"></div>
+  <div id="dl-actions" class="footer-actions" style="display:none;"><button class="btn-sm" id="btn-open-folder">&#128193; Open Folder</button><button class="btn-sm btn-danger" id="btn-clear-dl">&#10005; Clear History</button></div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

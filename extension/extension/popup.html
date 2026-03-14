@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>HLS Catcher</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<div class="header"><div class="logo"><div class="logo-icon">&#9654;</div><div class="logo-text">HLS <span>Catcher</span></div></div>
+<div class="header-actions"><button class="btn-icon" id="btn-refresh">&#8635; Refresh</button><button class="btn-icon" id="btn-clear">&#10005; Clear</button></div></div>
+<div class="backend-bar"><div class="dot checking" id="backend-dot"></div><span id="backend-status">Checking backend...</span></div>
+<div id="app-content"><div class="empty" id="empty-state"><div class="empty-icon">&#128246;</div><h3>No streams detected yet</h3><p>Browse any page with a video.<br>HLS/m3u8 URLs appear here automatically.</p></div>
+<div class="streams" id="streams-list" style="display:none;"></div></div>
+<script src="popup.js"></script>
+</body></html>

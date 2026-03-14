@@ -1,0 +1,21 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('sc', {
+  minimize: ()    => ipcRenderer.invoke('win-minimize'),
+  maximize: ()    => ipcRenderer.invoke('win-maximize'),
+  close:    ()    => ipcRenderer.invoke('win-close'),
+  getStreams:   (wid) => ipcRenderer.invoke('get-streams', wid),
+  clearStreams:  (wid) => ipcRenderer.invoke('clear-streams', wid),
+  getDownloads: ()    => ipcRenderer.invoke('get-downloads'),
+  clearFinishedDownloads: () => ipcRenderer.invoke('clear-finished-downloads'),
+  deleteDownloadFile: (nu) => ipcRenderer.invoke('delete-download-file', nu),
+  startDownload:  (o)  => ipcRenderer.invoke('start-download', o),
+  cancelDownload: (nu) => ipcRenderer.invoke('cancel-download', nu),
+  openDownloadsFolder: () => ipcRenderer.invoke('open-downloads-folder'),
+  getPrefs:  ()  => ipcRenderer.invoke('get-prefs'),
+  savePrefs: (p) => ipcRenderer.invoke('save-prefs', p),
+  setAdblock:(v) => ipcRenderer.invoke('set-adblock', v),
+  onStreamDetected:   (cb) => ipcRenderer.on('stream-detected',   (_,w,n,s)=>cb(w,n,s)),
+  onStreamProbed:     (cb) => ipcRenderer.on('stream-probed',     (_,w,n,d)=>cb(w,n,d)),
+  onStreamProbeError: (cb) => ipcRenderer.on('stream-probe-error',(_,w,n,e)=>cb(w,n,e)),
+  onDownloadUpdate:   (cb) => ipcRenderer.on('download-update',   (_,n,d)=>cb(n,d)),
+});
